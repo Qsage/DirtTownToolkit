@@ -1,6 +1,11 @@
 <p align="center">
   <img src="docs/assets/toolkit.png" width="96" height="96" alt="">
 </p>
+<p align="center">
+  <a href="https://www.virustotal.com/gui/file/482f0a712ffeda4bee0658c9e2d56b57b820754c16663fc330ddb1ee0f23dd98">
+    <img src="https://img.shields.io/badge/VirusTotal-0%2F66-brightgreen?style=flat-square&logo=virustotal&logoColor=white" alt="VirusTotal: 0/66">
+  </a>
+</p>
 
 <h1 align="center">DirtTown Toolkit</h1>
 <p align="center"><strong>Build a Dirt Town site from a heightmap, paint its materials and give players a job to do.</strong></p>
