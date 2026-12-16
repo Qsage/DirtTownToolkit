@@ -1,0 +1,766 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DirtTown Toolkit • User guide</title>
+<style>
+:root{color-scheme:dark;--gold:#f2bf55;--edge:#384350;--ink:#d8e0e7;--dim:#a7b5c1;scroll-padding-top:32px}
+*{box-sizing:border-box}
+body{margin:0;background:#151a20;color:var(--ink);font:16px/1.63 "Segoe UI",system-ui,sans-serif}
+.layout{max-width:1220px;margin:auto;display:grid;grid-template-columns:270px minmax(0,1fr)}
+aside{background:#1d242d;border-right:1px solid var(--edge);padding:35px 20px;position:sticky;top:0;height:100vh;overflow:auto}
+header{display:flex;align-items:center;gap:12px;padding:0 7px 24px;border-bottom:1px solid var(--edge);font-weight:700;color:#fff}
+small{display:block;font-size:12px;letter-spacing:.08em;color:var(--gold);font-weight:600}
+nav{display:grid;gap:3px;padding:22px 0}nav a{color:var(--dim);font-weight:500;padding:8px 12px;border-radius:6px;text-decoration:none;font-size:15px}
+nav a:hover,nav a[aria-current]{color:white;background:#303b48}nav a[aria-current]{box-shadow:inset 3px 0 var(--gold);color:var(--gold)}
+main{padding:0 clamp(18px,5vw,72px) 30vh;min-width:0}
+article{padding:34px 0;border-bottom:1px solid var(--edge)}
+h1,h2,h3{line-height:1.24;color:#fff;letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(30px,4vw,42px);margin:0 0 18px}
+h2{font-size:24px;margin:35px 0 12px}
+a{color:var(--gold);text-underline-offset:4px}strong{color:#f4f6f9}li{margin:.48em 0}
+aside p{font-size:13px;color:var(--dim);padding:0 10px}
+table{display:block;overflow:auto;border-collapse:collapse;margin:24px 0;font-size:15px}
+td,th{border:1px solid var(--edge);padding:10px 13px;text-align:left;vertical-align:top}
+th{background:#2c3642;color:white;font-weight:600}tr:nth-child(even){background:#1e252e}
+code,kbd{background:#27313c;border-radius:4px;padding:2px 5px;color:#ffda8a;font: .91em/1.5 Consolas,monospace;overflow-wrap:anywhere}
+pre{padding:16px;background:#101419;border:1px solid var(--edge);border-radius:8px;overflow:auto}
+pre code{background:transparent;padding:0}
+@media(max-width:800px){.layout{display:block}aside{position:static;height:auto;padding:16px}header{padding-bottom:14px}nav{display:flex;flex-wrap:wrap;padding:10px 0 0}nav a{padding:5px 8px;font-size:14px}aside p{display:none}main{padding-bottom:48px}}
+@media print{aside{display:none}.layout{display:block}main{padding:0}body,th,td,strong,h1,h2,code,a{background:white;color:black}article{break-before:page}article:first-child{break-before:auto}tr,pre{break-inside:avoid}pre{white-space:pre-wrap}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside>
+<header><img src="data:image/png;base64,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" alt="" width="44" height="44"><div>DirtTown Toolkit<small>GUIDE &nbsp; / &nbsp; 0.5.0</small></div></header>
+<nav aria-label="Chapters"><a href='#Home'>Overview</a>
+<a href='#Getting-Started'>Getting started</a>
+<a href='#Map-Generator'>Map Generator</a>
+<a href='#Brushes-and-Geology'>Brushes and geology</a>
+<a href='#Material-Editor'>Material Editor</a>
+<a href='#Mission-Editor'>Mission Editor</a>
+<a href='#Task-Reference'>Task reference</a>
+<a href='#Map-Optimizer'>Map Optimizer</a>
+<a href='#Command-Line'>Command line</a>
+<a href='#Troubleshooting'>Troubleshooting and recovery</a></nav>
+<p>Use <kbd>Ctrl</kbd> + <kbd>F</kbd> to search all chapters.</p>
+</aside>
+<main><article id='Home'><h1>DirtTown Toolkit</h1>
+<p>Choose the workflow that matches what you have on disk. A project JSON holds editable settings and references to source images. A site TOML holds the recipe the game runs.</p>
+<table>
+<thead>
+<tr>
+<th>I have…</th>
+<th>Start here</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A fresh install</td>
+<td><a href="#Getting-Started">Generate the included demo</a></td>
+</tr>
+<tr>
+<td>A heightmap and masks</td>
+<td><a href="#Map-Generator">Create a site</a></td>
+</tr>
+<tr>
+<td>Geological layers or a local brush catalog</td>
+<td><a href="#Brushes-and-Geology">Tune depth, coverage and stamp count</a></td>
+</tr>
+<tr>
+<td>A custom material</td>
+<td><a href="#Material-Editor">Export a mod and set the site palette</a></td>
+</tr>
+<tr>
+<td>A map that needs objectives</td>
+<td><a href="#Mission-Editor">Add or edit missions</a></td>
+</tr>
+<tr>
+<td>A mission parameter to look up</td>
+<td><a href="#Task-Reference">Browse all 23 task kinds</a></td>
+</tr>
+<tr>
+<td>A large TOML recipe</td>
+<td><a href="#Map-Optimizer">Optimize an existing map</a></td>
+</tr>
+<tr>
+<td>A repeatable build process</td>
+<td><a href="#Command-Line">Run the CLI</a></td>
+</tr>
+<tr>
+<td>An error or a lost edit</td>
+<td><a href="#Troubleshooting">Troubleshoot and recover a project</a></td>
+</tr>
+</tbody>
+</table>
+<h2>What travels with a map</h2>
+<p>Keep the JSON, PNG inputs and optional local catalogs in your working folder. Give players the exported site directory and any required material mod. Before publishing, test a copy from a clean location so a file left in your work folder cannot hide a missing dependency.</p>
+</article>
+<article id='Getting-Started'><h1>Getting started</h1>
+<h2>Run the Windows build</h2>
+<p>Install the <strong>.NET 10 Desktop Runtime for Windows x64</strong> from <a href="https://dotnet.microsoft.com/en-us/download/dotnet/10.0">Microsoft</a>. Extract the entire win-x64 ZIP and launch <strong>DirtTown.Toolkit.App.exe</strong>. Leave the DLLs, <code>mission-materials.toml</code> and <code>Guide.html</code> beside it. The SDK is only needed for building from source.</p>
+<h2>Generate the 128 m demo</h2>
+<ol>
+<li>In <strong>Map Generator</strong>, click <strong>Open project</strong> and browse to <code>examples/demo/demo.json</code>. Keep <code>heightmap.png</code> and <code>mask.png</code> beside it.</li>
+<li>Switch the preview from <strong>Heightmap</strong> to <strong>Target material</strong>. Toggle <strong>2D view</strong> to inspect the gravel mask from above.</li>
+<li>Choose <strong>Geology cross-section</strong>. The two constant layers place 1 m of sand over 2 m of quartz gravel. Their lower boundaries are 1 m and 3 m below the surface.</li>
+<li>Click <strong>Analyze brushes</strong>. Compare <strong>Calculated coverage</strong> and <strong>Errors</strong>. This step uses the generator and may take longer than the initial preview.</li>
+<li>Click <strong>Validate</strong>. Pick a writable <strong>Output parent directory</strong> without an existing <code>toolkit_demo</code> child. Click <strong>Generate</strong> or press <strong>F5</strong>.</li>
+<li>Click <strong>Open output folder</strong>. Check for <code>toolkit_demo.toml</code> and <code>heightmap.png</code>. The demo uses a 512 × 512 game grid with 0.25 m cells.</li>
+</ol>
+<p>For the standard game installation, copy the complete <code>toolkit_demo</code> directory into <code>%APPDATA%\Dirt Town\4004380\sites\</code> while the site is closed. The expected location is <code>sites\toolkit_demo\toolkit_demo.toml</code>. Avoid nesting a second directory with the same name.</p>
+<h2>Save your work</h2>
+<p><strong>Ctrl+S</strong> saves the editable JSON. The demo uses the legacy input format, so the first save asks for a new filename. Try <code>my_quarry.json</code>, then change <strong>General → Map name</strong> to <code>my_quarry</code> before generating a second site. Renaming a project file alone leaves the site name unchanged.</p>
+<p>Moving among the project editors keeps changes in memory. <strong>Generate</strong> reads current edits. <strong>Open site missions</strong> starts a standalone TOML session where Save targets that site. The optimizer always takes a separate input and output file.</p>
+<table>
+<thead>
+<tr>
+<th>Shortcut</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ctrl+O</td>
+<td>Open an input for the current workspace</td>
+</tr>
+<tr>
+<td>Ctrl+S / Ctrl+Shift+S</td>
+<td>Save / Save as</td>
+</tr>
+<tr>
+<td>F5</td>
+<td>Generate or optimize</td>
+</tr>
+<tr>
+<td>Esc</td>
+<td>Cancel the running operation</td>
+</tr>
+<tr>
+<td>F1</td>
+<td>Open this guide</td>
+</tr>
+</tbody>
+</table>
+<p>Drag a panel edge to resize it. Use <strong>Settings → Reset panel sizes</strong> or adjust <strong>Interface scale</strong> if a control is hard to reach.</p>
+<p>Next, <a href="#Map-Generator">create a map from your own images</a> or <a href="#Mission-Editor">add a mission</a>.</p>
+</article>
+<article id='Map-Generator'><h1>Map Generator</h1>
+<h2>Prepare a heightmap</h2>
+<p>Export a <strong>non-interlaced grayscale PNG</strong> at 8 or 16 bits per channel. Prefer 16-bit for slopes. Remove the alpha channel from the heightmap. A gray-looking RGB image still has three channels. Convert it to grayscale before exporting. Keep height and mask images aligned to the same crop.</p>
+<p>Choose <strong>New project</strong> and work down the Project panel.</p>
+<table>
+<thead>
+<tr>
+<th>Section</th>
+<th>What to set</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>General</td>
+<td>Name, world size, settling and spawn positions</td>
+</tr>
+<tr>
+<td>Heightmap</td>
+<td>Source image, elevation range, rotation and flips</td>
+</tr>
+<tr>
+<td>Base Layers</td>
+<td>Ground stack from bottom to top</td>
+</tr>
+<tr>
+<td>Geology</td>
+<td>Deposits from shallow to deep</td>
+</tr>
+<tr>
+<td>Material Masks</td>
+<td>Surface paint in priority order</td>
+</tr>
+<tr>
+<td>Brush Settings</td>
+<td>Placement method, sample spacing and stamp budget</td>
+</tr>
+</tbody>
+</table>
+<h2>Choose the world scale</h2>
+<p>Use lowercase ASCII letters, digits and underscores, for example <code>north_quarry</code>. Avoid reserved Windows device names. The image resolution and world size are separate controls.</p>
+<table>
+<thead>
+<tr>
+<th>Side length</th>
+<th>Cells along one side</th>
+<th>Cell size</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>128 m</td>
+<td>512</td>
+<td>0.25 m</td>
+</tr>
+<tr>
+<td>256 m</td>
+<td>1,024</td>
+<td>0.25 m</td>
+</tr>
+<tr>
+<td>512 m</td>
+<td>2,048</td>
+<td>0.25 m</td>
+</tr>
+<tr>
+<td>1,024 m</td>
+<td>4,096</td>
+<td>0.25 m</td>
+</tr>
+</tbody>
+</table>
+<p>Set <strong>Minimum height</strong> and <strong>Maximum height</strong> to the elevations represented by black and white. A midpoint intensity with limits 40 m and 240 m maps to approximately 140 m. Rotation and flips apply to the associated masks too.</p>
+<p>Spawn X and Z are fractions of the map side. On a 1,024 m site, X = 0.25 and Z = 0.5 place the spawn at 256 m, 512 m. Yaw uses degrees. Leave settling off during early tests if the game spends too long loading the map.</p>
+<h2>Build the ground</h2>
+<p>Start with at least one base layer. A simple stack is rock at the bottom with dirt above. Enter positive thickness and density. Moisture ranges from 0 to 1. Add <a href="#Brushes-and-Geology">geology</a> if you want excavatable deposits.</p>
+<p>In <strong>Material Masks</strong>, add a grayscale PNG, choose a material and set the threshold. At 0.5, pixels at or above half intensity qualify before filtering. Use <code>paint</code>, <code>gray</code>, <code>precise</code> and <code>any</code> for the kind, source, distribution and curve. Set both elevation bounds together or leave both blank. Use slope in degrees to exclude steep or flat ground.</p>
+<p>The last enabled matching mask wins. For a gravel road crossing a grass-colored dirt mask, place the gravel mask later in the list. <strong>Taper</strong> allows edge falloff. <strong>Paint to bedrock</strong> fills the ground column instead of using a fixed paint depth.</p>
+<h2>Inspect and export</h2>
+<p>Click <strong>Refresh preview</strong> after changing inputs. In 3D, drag with the left mouse button to orbit and the right or middle button to pan. Scroll to zoom. In 2D, drag to pan.</p>
+<p>The first preview shows raw surface masks. Run <strong>Analyze brushes</strong> to check the placement result after priority and terrain filters. Red marks missing coverage or depth. Cyan marks spill. The preview is sampled, so review critical boundaries in the game too.</p>
+<p>Use <strong>Validate</strong> to find missing images, unsupported active options and material dependencies. Then choose an output parent and press <strong>Generate</strong>. Toolkit writes a new site folder and refuses to replace an existing one. See <a href="#Troubleshooting">Troubleshooting</a> if generation stops.</p>
+</article>
+<article id='Brushes-and-Geology'><h1>Brushes and geology</h1>
+<h2>Work from the surface down</h2>
+<p><strong>Base Layers</strong> builds the ground from bottom to top. <strong>Geology</strong> describes deposits from shallow to deep. For example, enter sand with a constant thickness of 1 m followed by quartz gravel with a constant thickness of 2 m. The lower boundaries are 1 m and 3 m. Toolkit paints the 3 m target first and restores the shallow metre with sand.</p>
+<table>
+<thead>
+<tr>
+<th>Depth mode</th>
+<th>Meaning of the input</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>constant</code></td>
+<td>Add <strong>High</strong> to the previous depth</td>
+<td>Add 2 m beneath 1 m of sand</td>
+</tr>
+<tr>
+<td><code>thickness_map</code></td>
+<td>Add the local thickness sampled between Low and High</td>
+<td>A lens that tapers from 3 m to zero</td>
+</tr>
+<tr>
+<td><code>depth_map</code></td>
+<td>Set the cumulative depth below the surface</td>
+<td>End a deposit 8 m below ground</td>
+</tr>
+<tr>
+<td><code>boundary</code></td>
+<td>Subtract the sampled boundary elevation from the local surface elevation</td>
+<td>A 95 m boundary under a 100 m surface gives 5 m depth</td>
+</tr>
+<tr>
+<td><code>bedrock</code></td>
+<td>Extend to the bottom of the column</td>
+<td>Use only as the deepest enabled layer</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Crossing geological boundaries</strong> means a deeper layer ends above the previous boundary at some location. Inspect <strong>Geology depth slice</strong> and <strong>Geology cross-section</strong>. For a variable thickness added beneath an existing deposit, choose <code>thickness_map</code>. An absolute <code>depth_map</code> must account for every shallower layer.</p>
+<h2>Reduce noise before increasing the budget</h2>
+<p>On a <code>thickness_map</code> layer, compare <strong>Geology raw thickness</strong> with <strong>Geology thickness</strong>. Raise the intensity threshold to reject faint background values. Smoothing reduces local depth changes. Minimum connected area removes isolated patches, and minimum thickness clears thin remnants. Set a filter to zero to disable it. Start with <strong>Apply to layer</strong> before applying a preset to all enabled thickness maps.</p>
+<p>Under <strong>Brush Settings</strong>, the generation preset changes a different set of controls.</p>
+<table>
+<thead>
+<tr>
+<th>Preset</th>
+<th>Sample spacing</th>
+<th>Depth step</th>
+<th>Min–max radius</th>
+<th>Finite levels</th>
+<th>Allowed underfill</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>High detail</td>
+<td>0.25 m</td>
+<td>0.25 m</td>
+<td>0.5–20 m</td>
+<td>No preset cap</td>
+<td>0 m</td>
+</tr>
+<tr>
+<td>Balanced</td>
+<td>0.5 m</td>
+<td>0.25 m</td>
+<td>1–20 m</td>
+<td>8</td>
+<td>0.1 m</td>
+</tr>
+<tr>
+<td>Complex / noisy</td>
+<td>0.5 m</td>
+<td>0.5 m</td>
+<td>1–20 m</td>
+<td>12</td>
+<td>0.1 m</td>
+</tr>
+<tr>
+<td>Fast</td>
+<td>1 m</td>
+<td>0.5 m</td>
+<td>2–20 m</td>
+<td>8</td>
+<td>0.2 m</td>
+</tr>
+</tbody>
+</table>
+<p>The sample step sets the horizontal calculation grid. Zero follows the automatic surface grid. The depth step rounds vertical targets and may increase to meet the level cap. Underfill applies only to already painted cells with finite targets. Check <strong>Geology depth error (m)</strong> after analysis. The exported game cell size stays at 0.25 m.</p>
+<h2>Choose a brush source</h2>
+<ul>
+<li><strong>Disc</strong> is the simplest starting point. Set <strong>Brush engine</strong> to <code>legacy</code>, <strong>Surface strategy</strong> to <code>disc</code> and clear <strong>Hybrid geology</strong>. No extra files are required.</li>
+<li><strong>Legacy Hybrid</strong> uses a calibrated <code>catalog.json</code>. If you have a local calibration from an earlier version, select the JSON in <strong>Calibrated catalog.json (legacy Hybrid)</strong>. Keep its <code>masks</code> subfolder intact. A blank path also checks <code>BrushLibrary/catalog.json</code> beside the running program.</li>
+<li><strong>Texture Hybrid</strong> uses a local <code>brushes.toml</code> and its square grayscale PNGs. Select <code>texture</code> and point <strong>Original brushes.toml</strong> to that file. This model is experimental. Test falloff and taper on a small map first.</li>
+</ul>
+<p>Choose <code>hybrid</code> for surface paint or enable <strong>Hybrid geology</strong> separately. The generation presets request Hybrid geology. Without a local catalog you can apply the remaining preset settings with that option off.</p>
+<p><strong>Use Disc fallback</strong> temporarily bypasses Hybrid, texture placement and Radius First. It applies to validation, brush analysis and generation. It leaves your saved brush choices intact. To keep the change across sessions, edit the project settings directly.</p>
+<h2>Understand the counters</h2>
+<p><strong>Stamps</strong> count individual brush placements across the map. <strong>Batches</strong> count recipe rows that hold multiple compatible placements. A larger batch can reduce the TOML file size while leaving the stamp count unchanged.</p>
+<p>When you reach the stamp budget, check which material and depth pass consumed it. Try removing isolated features, increasing the depth step or using <strong>Radius First</strong> for a broad deposit. Recheck narrow features after every change. Use <a href="#Map-Optimizer">Map Optimizer</a> to reduce rows in an existing file.</p>
+</article>
+<article id='Material-Editor'><h1>Material Editor</h1>
+<p>A material definition tells the game how a material behaves. The site palette lists the material IDs a map can use. A custom ore needs both a definition in a mod and a reference on the map.</p>
+<h2>Create a material</h2>
+<ol>
+<li>Open your map project and switch to <strong>Material Editor</strong>.</li>
+<li>Use <strong>Load base TOML</strong> to read your own local material registry. Select a similar material and click <strong>Duplicate</strong>, or use <strong>+ New</strong> to start with a blank definition.</li>
+<li>Assign a unique ID such as <code>quarry_gold</code>. Keep this exact spelling in the palette, layers, masks and mission objectives.</li>
+<li>Adjust the colors and inspect <strong>Surface</strong>, <strong>Pile</strong> and <strong>Sphere</strong>. Drag with the left mouse button to orbit. Release to render at full quality. Lighting and appearance are approximations.</li>
+<li>Save the project with <strong>Ctrl+S</strong>. To reuse an existing material, <strong>Import custom</strong> accepts custom TOML, a compatible patch or a mod ZIP containing one manifest.</li>
+</ol>
+<h2>Fit the site palette</h2>
+<p>Toolkit reserves ten of the sixteen slots in an explicit palette. The locked slots reflect the tested working set used by this editor. Six slots remain for other stock or custom IDs.</p>
+<pre><code class="language-toml">[site]
+materials = [
+    &quot;sand&quot;, &quot;gravel&quot;, &quot;asphalt&quot;, &quot;ice&quot;, &quot;snow&quot;, &quot;rock&quot;,
+    &quot;roadmix&quot;, &quot;concrete&quot;, &quot;topsoil&quot;, &quot;dirt&quot;,
+    &quot;quartz&quot;, &quot;quartz_gravel&quot;, &quot;quarry_gold&quot;
+]
+</code></pre>
+<p>This example uses 13 slots. When editing a TOML manually, replace the materials array inside the existing <code>[site]</code> table. Keep its other fields.</p>
+<ul>
+<li>Choose <strong>Add / remove</strong> to toggle the selected material. <strong>Clear optional</strong> keeps the ten protected IDs. <strong>Default set</strong> can fill optional slots again.</li>
+<li>Check <strong>Apply this palette to generated maps</strong> to write the array on export. <strong>Copy site palette</strong> puts the array on the clipboard.</li>
+<li>Include every material used by active layers, geology and masks. Watch for <code>fines</code> references to other materials. An overflow blocks export until you free enough slots. Toolkit keeps optional entries visible so you can decide which ones to remove.</li>
+</ul>
+<h2>Export the mod separately</h2>
+<p>Click <strong>Export mod…</strong>, provide a unique mod ID, a display name and a version, then choose <strong>ZIP package</strong> or <strong>Mod folder</strong>. A mod ID such as <code>quarry_materials</code> identifies the package and can contain several material definitions.</p>
+<p>The ZIP contains <code>mods/quarry_materials/mod.toml</code> and <code>README.txt</code>. Its manifest appends custom definitions to <code>materials/materials.toml</code> through <code>[[site_edit]]</code>. The base registry stays local.</p>
+<p>Install <a href="https://github.com/veilednet/DirtTownModLoader">Dirt Town Mod Loader</a> and follow the package instructions. Install one copy of the mod, either the ZIP or the extracted mod directory. Restart the game and test a small patch before using the material across a large map. If it is missing, compare the registered ID with the exported palette and check the loader log.</p>
+<p>Next, <a href="#Map-Generator">paint a mask</a> with the new ID or <a href="#Mission-Editor">use it in an objective</a>.</p>
+</article>
+<article id='Mission-Editor'><h1>Mission Editor</h1>
+<h2>Choose the save target</h2>
+<table>
+<thead>
+<tr>
+<th>Entry point</th>
+<th>Map background</th>
+<th>Where Save writes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Open a JSON project, then <strong>Mission Editor</strong></td>
+<td>Top-down material colors from Map Generator</td>
+<td>Shared project JSON</td>
+</tr>
+<tr>
+<td><strong>Open site missions</strong> and select an existing TOML</td>
+<td>Matching preview JPG beside the TOML</td>
+<td>Standalone site TOML</td>
+</tr>
+<tr>
+<td><strong>File → Import missions into project</strong></td>
+<td>Current project terrain</td>
+<td>Replaces supported mission rows after confirmation</td>
+</tr>
+</tbody>
+</table>
+<p>Project import leaves terrain and external dependencies behind. Check the coordinates when the two maps differ in size. To work with a finished site, first close it in the game editor and make a copy of its whole directory.</p>
+<p>For <code>north_quarry.toml</code>, keep <code>north_quarry.preview.jpg</code> beside the map. The editor also checks variants of the internal site name. A 1280 × 720 preview uses its center square. Missing previews still allow geometry editing. Coordinates increase rightward along X and downward along Z.</p>
+<h2>Build a delivery objective</h2>
+<ol>
+<li>Click <strong>+ New Mission</strong>. Give it a title and a brief, then click <strong>+ New Task</strong> and select <code>fill</code>.</li>
+<li>Choose a material present on the site, for example <code>quartz_gravel</code>. Enter <strong>55</strong> for tonnes and <strong>35000</strong> for payment.</li>
+<li>Use <strong>Move</strong> to position the rectangle over the delivery area. Use <strong>Resize</strong> to adjust the footprint. Leave enough room to approach and tip.</li>
+<li>In <strong>Progress text (sheet)</strong> enter <code>Delivered quartz gravel: {}</code>. The braces mark the position of the progress value. Use <strong>Completion text (bill)</strong> for the message shown on completion.</li>
+<li>Save. For a JSON project, return to <strong>Map Generator</strong> and generate the site. Test the objective with a small delivery before sharing.</li>
+</ol>
+<p>For a <code>level</code> task, a share of <strong>95</strong> in the interface is written as <code>0.95</code> in the TOML. Fields such as tolerance accept both <code>.15</code> and <code>0.15</code>. See the <a href="#Task-Reference">complete task reference</a>.</p>
+<h2>Work in the viewport</h2>
+<table>
+<thead>
+<tr>
+<th>Control</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Q / W / E / R</td>
+<td>Select, move, rotate or resize</td>
+</tr>
+<tr>
+<td>F / double-click a task in the tree</td>
+<td>Fit the whole map / frame one task</td>
+</tr>
+<tr>
+<td>Mouse wheel / left drag on empty space</td>
+<td>Zoom / pan</td>
+</tr>
+<tr>
+<td>Shift during a transform</td>
+<td>Snap to configured increments</td>
+</tr>
+<tr>
+<td>F2 / Ctrl+D in the tree</td>
+<td>Rename / duplicate a supported item</td>
+</tr>
+<tr>
+<td>Delete / Esc</td>
+<td>Delete the selection / cancel the current transform</td>
+</tr>
+<tr>
+<td>Ctrl+Z / Ctrl+Y</td>
+<td>Undo / redo</td>
+</tr>
+</tbody>
+</table>
+<p>Global tasks have no editable footprint. Adjust the grid, labels and snapping under <strong>Settings → Mission editor settings</strong>.</p>
+<h2>Road guidance and sales</h2>
+<p>Select a mission, activate <strong>Road</strong> with <strong>T</strong>, then click two distinct points inside the map. The guidance stores <code>from</code>, <code>to</code>, <code>width</code>, <code>window</code>, <code>from_reach</code> and <code>to_reach</code>. Select the road node to edit its handles. Removing guidance leaves the mission intact.</p>
+<p>The Road tool creates mission guidance only. Draw physical roads in the game editor. A <code>sold</code> task tracks sales. It does not create an automatic feeder and truck route. Automated loadouts, parking polygons and rail construction are outside this release.</p>
+<h2>Save an existing site safely</h2>
+<p>The writer checks the edited recipe by reloading it. If the site changed in another program, reload the latest copy before continuing. Keep <strong>Save as</strong> destinations in the same folder as the original map. A changed site gets a backup during normal in-place saving.</p>
+<p>Keep at least one task in each retained mission. Existing mission reordering, transfers of existing tasks between missions and changes to an existing task kind can be rejected. For a new objective kind, add a replacement task first. Some structural edits reset undo history after saving.</p>
+</article>
+<article id='Task-Reference'><h1>Task reference</h1>
+<p>The <a href="#Mission-Editor">Mission Editor</a> registers 23 task kinds. The table shows the starting names and TOML fields used by the editor. Verify each objective in the target game build.</p>
+<ul>
+<li><strong>Rectangle</strong> uses the center <code>x</code>, <code>z</code>, dimensions <code>sx</code>, <code>sz</code> and rotation <code>yaw_deg</code>.</li>
+<li><strong>Circle</strong> uses <code>x</code>, <code>z</code> and <code>radius</code>.</li>
+<li><strong>Global</strong> has no viewport shape.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Default task name</th>
+<th>Geometry</th>
+<th>Registered specific fields</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>level</code></td>
+<td>pad</td>
+<td>Rectangle</td>
+<td><code>height</code>, <code>tolerance</code>, <code>share</code></td>
+</tr>
+<tr>
+<td><code>reach</code></td>
+<td>goal</td>
+<td>Circle</td>
+<td><code>machine</code></td>
+</tr>
+<tr>
+<td><code>fill</code></td>
+<td>bay</td>
+<td>Rectangle</td>
+<td><code>material</code>, <code>tonnes</code></td>
+</tr>
+<tr>
+<td><code>find</code></td>
+<td>loader</td>
+<td>Global</td>
+<td><code>machine</code></td>
+</tr>
+<tr>
+<td><code>rock</code></td>
+<td>boulder</td>
+<td>Rectangle</td>
+<td><code>half_min</code>, <code>count</code></td>
+</tr>
+<tr>
+<td><code>clear</code></td>
+<td>lot</td>
+<td>Rectangle</td>
+<td><code>stones</code>, <code>half_min</code></td>
+</tr>
+<tr>
+<td><code>stones</code></td>
+<td>yard</td>
+<td>Rectangle</td>
+<td><code>half_min</code></td>
+</tr>
+<tr>
+<td><code>strip</code></td>
+<td>lot</td>
+<td>Rectangle</td>
+<td><code>material</code>, <code>tolerance</code>, <code>share</code></td>
+</tr>
+<tr>
+<td><code>island</code></td>
+<td>island</td>
+<td>Circle</td>
+<td><code>depth</code></td>
+</tr>
+<tr>
+<td><code>sold</code></td>
+<td>gravel</td>
+<td>Global</td>
+<td><code>material</code>, <code>tonnes</code></td>
+</tr>
+<tr>
+<td><code>crush</code></td>
+<td>gravel</td>
+<td>Global</td>
+<td><code>material</code>, <code>tonnes</code></td>
+</tr>
+<tr>
+<td><code>blast</code></td>
+<td>rock</td>
+<td>Global</td>
+<td><code>material</code>, <code>count</code></td>
+</tr>
+<tr>
+<td><code>track</code></td>
+<td>track</td>
+<td>Global</td>
+<td><code>length</code></td>
+</tr>
+<tr>
+<td><code>laps</code></td>
+<td>laps</td>
+<td>Global</td>
+<td><code>length</code>, <code>count</code></td>
+</tr>
+<tr>
+<td><code>drop</code></td>
+<td>cliff drop</td>
+<td>Global</td>
+<td><code>height</code></td>
+</tr>
+<tr>
+<td><code>todo</code></td>
+<td>job</td>
+<td>Global</td>
+<td>None registered</td>
+</tr>
+<tr>
+<td><code>pile</code></td>
+<td>pile of gravel</td>
+<td>Rectangle</td>
+<td><code>material</code>, <code>height</code>, <code>to</code>, <code>step</code>, <code>share</code>, <code>spoiled</code></td>
+</tr>
+<tr>
+<td><code>blown</code></td>
+<td>pillar</td>
+<td>Rectangle</td>
+<td><code>material</code>, <code>height</code>, <code>share</code></td>
+</tr>
+<tr>
+<td><code>gap</code></td>
+<td>gap</td>
+<td>Rectangle</td>
+<td><code>machine</code></td>
+</tr>
+<tr>
+<td><code>drain</code></td>
+<td>swamp</td>
+<td>Rectangle</td>
+<td><code>depth</code>, <code>share</code></td>
+</tr>
+<tr>
+<td><code>rescue</code></td>
+<td>area</td>
+<td>Rectangle</td>
+<td><code>machine</code></td>
+</tr>
+<tr>
+<td><code>cover</code></td>
+<td>beach</td>
+<td>Rectangle</td>
+<td><code>material</code>, <code>depth</code>, <code>share</code></td>
+</tr>
+<tr>
+<td><code>scrub</code></td>
+<td>track</td>
+<td>Rectangle</td>
+<td><code>share</code></td>
+</tr>
+</tbody>
+</table>
+<h2>Common fields</h2>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>Short task name</td>
+</tr>
+<tr>
+<td><code>sheet</code></td>
+<td>Progress text, for example <code>Progress text: {}</code></td>
+</tr>
+<tr>
+<td><code>bill</code></td>
+<td>Completion message</td>
+</tr>
+<tr>
+<td><code>pay</code></td>
+<td>Reward</td>
+</tr>
+<tr>
+<td><code>material</code></td>
+<td>Material ID from the target site</td>
+</tr>
+<tr>
+<td><code>share</code>, <code>spoiled</code></td>
+<td>Percentage in the editor, fraction in TOML</td>
+</tr>
+</tbody>
+</table>
+<h2>Example of a level task</h2>
+<p>Place a 4 × 4 m pad with its center at X = 64 m, Z = 64 m. For a target elevation of 5 m, enter 5 for height and 0.15 for tolerance. Set share to 95 percent. Check that the target is reachable at the chosen location and that the pad fits within the map.</p>
+</article>
+<article id='Map-Optimizer'><h1>Map Optimizer</h1>
+<p>Use the optimizer when a map contains long runs of brush operations. It combines compatible adjacent rows and verifies that expanding the output yields the same sequence of supported operations.</p>
+<h2>Optimize a copy</h2>
+<ol>
+<li>Close the site in the game editor. Copy the entire site folder to a working location.</li>
+<li>Open <strong>Map Optimizer</strong>. Choose the original <strong>Source TOML</strong> and a new <strong>Destination TOML</strong> in an existing folder.</li>
+<li>Start with <strong>Maximum points per batch</strong> set to 1024. The allowed range is 1–65536.</li>
+<li>Leave <strong>Optimize sculpt operations</strong> on to include supported sculpt tools. Clear it for a paint-only comparison.</li>
+<li>Enable <strong>Rename map to destination filename</strong> when you want the internal name to follow the new file. For <code>north_quarry_opt.toml</code>, that becomes <code>north_quarry_opt</code>.</li>
+<li>Click <strong>Optimize</strong>. Read the before and after file sizes, paint and sculpt row counts, and point totals. Inspect the copy in game.</li>
+</ol>
+<p>Only the TOML is written. Keep the referenced PNGs and other assets with it. If you rename the site, check its folder name and preview JPG too.</p>
+<h2>Why some rows stay separate</h2>
+<p>Suppose a recipe paints gravel twice, then sand, then gravel again. The first two rows may merge if their brush settings and groups match. The sand row keeps the final gravel operation in place. Merging across it could change which material ends up on top.</p>
+<p>A change of group, brush, radius, thickness or other relevant parameters starts a new batch. Unknown fields, unsupported tools, comments between strokes and multiline rows also prevent merging. Existing well-batched output, including the demo, may barely change in size.</p>
+<p><strong>Recipe equivalence verified</strong> means the optimizer checked operation order and values. Check game performance and visual results separately. If the generator hits a stamp budget before it writes a file, adjust <a href="#Brushes-and-Geology">brush placement</a> first.</p>
+</article>
+<article id='Command-Line'><h1>Command line</h1>
+<p>The Windows ZIP includes the console program in <code>cli</code>. Open PowerShell in the extracted Toolkit directory. The .NET 10 Desktop Runtime also supplies the runtime for these commands.</p>
+<h2>Check the demo</h2>
+<pre><code class="language-powershell">$cli = &quot;.\cli\DirtTown.Cli.dll&quot;
+dotnet $cli validate --project .\examples\demo\demo.json
+</code></pre>
+<p>Validation checks project structure, active input files, PNG headers, brush catalogs and material dependencies. Generation performs full PNG decoding. A warning about an external material calls for an in-game check.</p>
+<h2>Generate a site</h2>
+<pre><code class="language-powershell">dotnet $cli generate --project .\examples\demo\demo.json --output .\export
+</code></pre>
+<p>The result is <code>export\toolkit_demo\toolkit_demo.toml</code> and its heightmap. Use a new parent directory for another run. To bypass Hybrid, texture brushes and Radius First, append <code>--disc-fallback</code> to both validation and generation.</p>
+<h2>Optimize an existing TOML</h2>
+<pre><code class="language-powershell">$site = &quot;.\export\toolkit_demo&quot;
+dotnet $cli optimize --source &quot;$site\toolkit_demo.toml&quot; --output &quot;$site\demo_opt.toml&quot; --batch 1024 --rename
+</code></pre>
+<p>Omit <code>--rename</code> to keep the internal map name. Add <code>--no-sculpt</code> to restrict batching to paint. The destination must be a new file in an existing folder.</p>
+<h2>Run from source</h2>
+<pre><code class="language-powershell">dotnet run --project src/DirtTown.Cli -c Release -- validate --project examples/demo/demo.json
+</code></pre>
+<p>For <strong>generate</strong> and <strong>optimize</strong>, the CLI writes the JSON result to standard output and progress to standard error. To keep a report, append <code>&gt; report.json</code> in PowerShell. Check <code>$LASTEXITCODE</code> before using the result. Exit code 0 means success, 1 means an error and 2 means cancellation. Use Ctrl+C to request cancellation.</p>
+</article>
+<article id='Troubleshooting'><h1>Troubleshooting and recovery</h1>
+<h2>Recover an interrupted session</h2>
+<ol>
+<li>Open <strong>File → Open recovery folder</strong>. The location is <code>%LOCALAPPDATA%\DirtTownToolkit\Recovery</code>.</li>
+<li>Copy the most recent relevant <code>.toolkit.json</code> to a safe location. Use <strong>Open project</strong> and check its source paths, mission list and materials.</li>
+<li>Use <strong>Save as</strong> to give the recovered project a permanent location. Validate before exporting.</li>
+</ol>
+<p>Every five minutes Toolkit attempts a recovery copy for a changed project when it can commit the current fields. A busy operation or invalid edit can delay it. Saving normally or choosing <strong>Don't save</strong> clears that session's recovery copy. Standalone site edits use their own save and backup workflow.</p>
+<p>A normal overwrite of a native Toolkit project retains the preceding version as <code>.bak</code>. To restore it, close the project, keep the current file separately and copy the backup to a new JSON filename in the original folder.</p>
+<h2>Diagnose a problem</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>What to check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows requests a runtime</td>
+<td>Install <strong>.NET 10 Desktop Runtime x64</strong>. Extract all files from the win-x64 ZIP before launching.</td>
+</tr>
+<tr>
+<td>A panel is too narrow</td>
+<td>Use <strong>Settings → Reset panel sizes</strong> and check <strong>Interface scale</strong>.</td>
+</tr>
+<tr>
+<td>The heightmap looks gray but fails validation</td>
+<td>Convert to non-interlaced 8-bit or 16-bit grayscale PNG with one channel. Remove indexed color, alpha and transparency.</td>
+</tr>
+<tr>
+<td>Masks no longer line up</td>
+<td>Check the source crop, rotation and X/Z flips. Refresh the preview and run Analyze brushes.</td>
+</tr>
+<tr>
+<td>Destination already exists</td>
+<td>Choose a new parent for generation or a new TOML filename for optimization.</td>
+</tr>
+<tr>
+<td>Hybrid cannot find a catalog</td>
+<td>Select the local JSON or TOML and keep the referenced PNGs alongside it. Try <strong>Use Disc fallback</strong>.</td>
+</tr>
+<tr>
+<td>Crossing geological boundaries</td>
+<td>Inspect depth slices. Confirm that the deeper boundary never passes above the shallower one.</td>
+</tr>
+<tr>
+<td>Too many stamps</td>
+<td>Remove small disconnected regions or increase the depth step. Batch size changes row count only.</td>
+</tr>
+<tr>
+<td>Palette exceeds 16</td>
+<td>Free optional slots. Check terrain IDs and the materials referenced by <code>fines</code>.</td>
+</tr>
+<tr>
+<td>The game cannot find a material</td>
+<td>Compare the site palette with the material ID in the mod, verify the loader and remove duplicate mod installations.</td>
+</tr>
+<tr>
+<td>Mission preview is blank</td>
+<td>For a site, check the matching <code>.preview.jpg</code>. For a project, check the heightmap and refresh the map preview.</td>
+</tr>
+<tr>
+<td>Mission save is rejected</td>
+<td>Check for an external edit, an empty mission, a changed task kind or a task moved between existing missions.</td>
+</tr>
+</tbody>
+</table>
+<h2>Report a reproducible issue</h2>
+<p>Include the version from <strong>Help → About Toolkit</strong>, Windows and game versions, the workspace, steps, expected result and actual result. Copy relevant lines with <strong>Copy log</strong>. Replace personal paths and use a minimal synthetic project where possible. Leave game files, proprietary maps and private recovery copies out of public reports.</p>
+</article></main>
+</div>
+<script>
+const links=Array.from(document.querySelectorAll('nav a'));
+function active(){
+ let current=links[0];
+ for(const a of links) if(document.getElementById(a.hash.slice(1)).getBoundingClientRect().top<100)current=a;
+ for(const a of links){if(a===current)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');}
+}
+addEventListener('scroll',active,{passive:true});addEventListener('hashchange',active);active();
+</script>
+</body>
+</html>

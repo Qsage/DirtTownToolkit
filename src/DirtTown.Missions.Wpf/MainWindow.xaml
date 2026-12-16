@@ -1,0 +1,164 @@
+<UserControl x:Class="Editor.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Background="#11141A"
+        Foreground="#E4E8ED"
+        FontFamily="Segoe UI"
+        FontSize="13">
+
+
+    <UserControl.Resources>
+        <ResourceDictionary><ResourceDictionary.MergedDictionaries>
+            <ResourceDictionary Source="/DirtTown.Missions.Wpf;component/Themes/DarkTheme.xaml"/>
+        </ResourceDictionary.MergedDictionaries></ResourceDictionary>
+    </UserControl.Resources>
+    <DockPanel LastChildFill="True">
+
+        <StackPanel DockPanel.Dock="Top" Visibility="Collapsed"><TextBlock x:Name="MapInfo" Text="No map loaded" Foreground="{DynamicResource TextSecondaryBrush}"/><TextBlock x:Name="StatusText" Text="Ready"/></StackPanel>
+                <Border Style="{StaticResource WorkspacePanel}" CornerRadius="6" DockPanel.Dock="Top"
+                        Background="{DynamicResource PanelBrush}" Margin="0,0,0,6"
+                        Padding="6">
+
+                    <DockPanel LastChildFill="True"><StackPanel DockPanel.Dock="Right" Orientation="Horizontal"><Button x:Name="UndoButton"
+                        Content="↶ Undo"
+                        Click="Undo_Click"
+                        IsEnabled="False"
+                        ToolTip="Undo (Ctrl+Z)"/>
+
+                    <Button x:Name="RedoButton"
+                        Content="↷ Redo"
+                        Click="Redo_Click"
+                        IsEnabled="False"
+                        ToolTip="Redo (Ctrl+Y)"/>
+
+                    </StackPanel><StackPanel Orientation="Horizontal">
+
+                        <Button x:Name="SelectToolButton"
+                                Content="Select"
+                                Style="{StaticResource AccentButton}"
+                                Click="SelectTool_Click"
+                                ToolTip="Select (Q)"/>
+
+                        <Button x:Name="MoveToolButton"
+                                Content="Move"
+                                Click="MoveTool_Click"
+                                ToolTip="Move (W)"/>
+
+                        <Button x:Name="ResizeToolButton"
+                                Content="Resize"
+                                Click="ResizeTool_Click"
+                                ToolTip="Resize (R)"/>
+
+                        <Button x:Name="RotateToolButton"
+                                Content="Rotate"
+                                Click="RotateTool_Click"
+                                ToolTip="Rotate (E)"/>
+
+                        <Button x:Name="RoadToolButton"
+                            Content="Road"
+                            Click="RoadTool_Click"
+                            ToolTip="Road Guidance (T)"/>
+
+                        <Button Content="Fit Map"
+                                Click="FitMap_Click"
+                                ToolTip="Fit Map (F)"/>
+
+                    </StackPanel></DockPanel>
+
+                </Border>
+        <!-- Main workspace -->
+
+        <Grid>
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="260" MinWidth="200"/>
+                <ColumnDefinition Width="6"/>
+                <ColumnDefinition Width="*" MinWidth="300"/>
+                <ColumnDefinition Width="6"/>
+                <ColumnDefinition Width="320" MinWidth="260"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Mission explorer -->
+
+            <Border Style="{StaticResource WorkspacePanel}" CornerRadius="6" Grid.Column="0"
+                    Background="#1F252C"
+                    Padding="12">
+
+                <DockPanel>
+
+                    <StackPanel DockPanel.Dock="Top">
+
+                        <TextBlock Text="MISSIONS"
+                                   Foreground="#E9B747"
+                                   FontWeight="SemiBold"
+                                   Margin="0,0,0,12"/>
+
+                        <Button Content="+ New Mission" ToolTip="Create a new mission."
+                                Style="{StaticResource AccentButton}"
+                                Click="NewMission_Click"/>
+
+                        <Button Content="+ New Task" ToolTip="Add a task to the selected mission."
+                                Click="NewTask_Click"/>
+
+                    </StackPanel>
+
+                    <TreeView x:Name="MissionTree"
+                        Margin="0,12,0,0"
+                        Background="Transparent"
+                        Foreground="{DynamicResource TextBrush}"
+                        BorderThickness="0"/>
+
+                </DockPanel>
+
+            </Border>
+
+            <GridSplitter Grid.Column="1"
+                          Width="6"
+                          HorizontalAlignment="Stretch"
+                          Style="{StaticResource WorkspaceSplitter}" ResizeDirection="Columns" ResizeBehavior="PreviousAndNext"/>
+
+           <!-- Map viewport -->
+
+            <DockPanel Grid.Column="2"
+                    LastChildFill="True">
+
+
+
+                <Border Style="{StaticResource WorkspacePanel}" CornerRadius="6" Background="{DynamicResource ViewportBrush}"
+                        ClipToBounds="True">
+
+                    <Canvas x:Name="MapCanvas"
+                            Background="Transparent"
+                            HorizontalAlignment="Stretch"
+                            VerticalAlignment="Stretch"
+                            ClipToBounds="True"/>
+
+                </Border>
+
+            </DockPanel>
+
+            <GridSplitter Grid.Column="3"
+                          Width="6"
+                          HorizontalAlignment="Stretch"
+                          Style="{StaticResource WorkspaceSplitter}" ResizeDirection="Columns" ResizeBehavior="PreviousAndNext"/>
+
+                        <!-- Properties panel -->
+
+            <Border Grid.Column="4"
+                    Style="{StaticResource WorkspacePanel}" Padding="12">
+
+                <ScrollViewer
+                    VerticalScrollBarVisibility="Auto"
+                    HorizontalScrollBarVisibility="Disabled">
+
+                    <StackPanel x:Name="PropertiesHost"/>
+
+                </ScrollViewer>
+
+            </Border>
+
+        </Grid>
+
+    </DockPanel>
+
+</UserControl>

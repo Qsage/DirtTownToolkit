@@ -1,0 +1,94 @@
+{
+  "name": "quary",
+  "image": "F:\\Example\\Site\\heightmap.png",
+  "size": 1024,
+  "low": 0.0,
+  "high": 500.0,
+  "rotation": 0,
+  "flip_x": false,
+  "flip_z": false,
+  "settle": false,
+  "layers": [
+    {
+      "material": "rock",
+      "thickness": 30.0,
+      "density": 1.0,
+      "moisture": 0.0
+    }
+  ],
+  "masks": [],
+  "brush_catalog": "F:\\Example\\Calibration\\catalog.json",
+  "brush_strategy": "hybrid",
+  "experimental_transforms": true,
+  "geology": [
+    {
+      "material": "sand",
+      "mode": "thickness_map",
+      "image": "F:\\Example\\Site\\Main_Out.png",
+      "low": 0.0,
+      "high": 1.0,
+      "enabled": true
+    },
+    {
+      "material": "clay",
+      "mode": "constant",
+      "image": "",
+      "low": 0.0,
+      "high": 2.0,
+      "enabled": true
+    },
+    {
+      "material": "quartz_gravel",
+      "mode": "thickness_map",
+      "image": "F:\\Example\\Site\\Main_Out.png",
+      "low": 0.0,
+      "high": 2.5,
+      "enabled": true
+    },
+    {
+      "material": "gravel",
+      "mode": "thickness_map",
+      "image": "F:\\Example\\Site\\Roads.png",
+      "low": 0.0,
+      "high": 0.5,
+      "enabled": true
+    },
+    {
+      "material": "rusty_ore",
+      "mode": "thickness_map",
+      "image": "F:\\Example\\Site\\Quartz_Out.png",
+      "low": 0.0,
+      "high": 2.0,
+      "enabled": true
+    },
+    {
+      "material": "rock",
+      "mode": "thickness_map",
+      "image": "F:\\Example\\Site\\Accent_Out.png",
+      "low": 0.0,
+      "high": 0.5,
+      "enabled": true
+    }
+  ],
+  "geo_step": 0.5,
+  "geo_min_radius": 2.5,
+  "geo_max_radius": 40.0,
+  "geo_hybrid": false,
+  "spawns": {
+    "avatar": [
+      0.5,
+      0.55,
+      0.0
+    ],
+    "large_loader": [
+      0.4375,
+      0.5,
+      90.0
+    ],
+    "dozer": [
+      0.5625,
+      0.5,
+      270.0
+    ]
+  }
+}

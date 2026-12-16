@@ -1,0 +1,7 @@
+* text=auto
+*.bat text eol=crlf
+*.png binary
+*.ico binary
+*.webp binary
+*.toml text eol=lf
+tests/DirtTown.Missions.Checks/Fixtures/*.toml -text whitespace=cr-at-eol

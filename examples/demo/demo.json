@@ -1,0 +1,43 @@
+{
+  "name": "toolkit_demo",
+  "image": "heightmap.png",
+  "size": 128,
+  "low": 0,
+  "high": 8,
+  "layers": [
+    {
+      "material": "rock",
+      "thickness": 24,
+      "density": 1
+    },
+    {
+      "material": "dirt",
+      "thickness": 6,
+      "density": 1
+    }
+  ],
+  "masks": [
+    {
+      "material": "gravel",
+      "image": "mask.png",
+      "thickness": 0.5,
+      "min_radius": 1,
+      "max_radius": 8
+    }
+  ],
+  "geology": [
+    {
+      "material": "sand",
+      "mode": "constant",
+      "high": 1
+    },
+    {
+      "material": "quartz_gravel",
+      "mode": "constant",
+      "high": 2
+    }
+  ],
+  "geo_min_radius": 1.5,
+  "geo_sample_step": 2,
+  "geo_max_radius": 20
+}

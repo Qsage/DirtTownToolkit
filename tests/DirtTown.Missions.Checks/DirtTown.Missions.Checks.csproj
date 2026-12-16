@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><UseAppHost>false</UseAppHost>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../src/DirtTown.Missions.Wpf/TaskDefaults.cs" Link="TaskDefaults.cs" />
+    <ProjectReference Include="../../src/DirtTown.Missions/DirtTown.Missions.csproj" />
+    <ProjectReference Include="../../src/DirtTown.Export/DirtTown.Export.csproj" />
+    <None Update="Fixtures/*.toml" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

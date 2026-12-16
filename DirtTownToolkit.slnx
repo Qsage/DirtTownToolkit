@@ -1,0 +1,22 @@
+<Solution>
+  <Project Path="src/DirtTown.Core/DirtTown.Core.csproj" />
+  <Project Path="tests/DirtTown.Core.Checks/DirtTown.Core.Checks.csproj" />
+  <Project Path="src/DirtTown.Imaging/DirtTown.Imaging.csproj" />
+  <Project Path="tests/DirtTown.Imaging.Checks/DirtTown.Imaging.Checks.csproj" />
+  <Project Path="src/DirtTown.Projects/DirtTown.Projects.csproj" />
+  <Project Path="tests/DirtTown.Projects.Checks/DirtTown.Projects.Checks.csproj" />
+  <Project Path="src/DirtTown.Generation/DirtTown.Generation.csproj" />
+  <Project Path="src/DirtTown.Export/DirtTown.Export.csproj" />
+  <Project Path="src/DirtTown.Cli/DirtTown.Cli.csproj" />
+  <Project Path="tests/DirtTown.Export.Checks/DirtTown.Export.Checks.csproj" />
+  <Project Path="src/DirtTown.Optimization/DirtTown.Optimization.csproj" />
+  <Project Path="tests/DirtTown.Optimization.Checks/DirtTown.Optimization.Checks.csproj" />
+  <Project Path="src/DirtTown.Toolkit.App/DirtTown.Toolkit.App.csproj" />
+  <Project Path="src/DirtTown.UI/DirtTown.UI.csproj" />
+  <Project Path="src/DirtTown.Missions/DirtTown.Missions.csproj" />
+  <Project Path="src/DirtTown.Missions.Wpf/DirtTown.Missions.Wpf.csproj" />
+  <Project Path="tests/DirtTown.Missions.Checks/DirtTown.Missions.Checks.csproj" />
+  <Project Path="src/DirtTown.Materials/DirtTown.Materials.csproj" />
+  <Project Path="src/DirtTown.Materials.Wpf/DirtTown.Materials.Wpf.csproj" />
+  <Project Path="tests/DirtTown.Materials.Checks/DirtTown.Materials.Checks.csproj" />
+</Solution>

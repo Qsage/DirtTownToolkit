@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DirtTown Toolkit • User guide</title>
+<style>
+:root{color-scheme:dark;--gold:#f2bf55;--edge:#384350;--ink:#d8e0e7;--dim:#a7b5c1;scroll-padding-top:32px}
+*{box-sizing:border-box}
+body{margin:0;background:#151a20;color:var(--ink);font:16px/1.63 "Segoe UI",system-ui,sans-serif}
+.layout{max-width:1220px;margin:auto;display:grid;grid-template-columns:270px minmax(0,1fr)}
+aside{background:#1d242d;border-right:1px solid var(--edge);padding:35px 20px;position:sticky;top:0;height:100vh;overflow:auto}
+header{display:flex;align-items:center;gap:12px;padding:0 7px 24px;border-bottom:1px solid var(--edge);font-weight:700;color:#fff}
+small{display:block;font-size:12px;letter-spacing:.08em;color:var(--gold);font-weight:600}
+nav{display:grid;gap:3px;padding:22px 0}nav a{color:var(--dim);font-weight:500;padding:8px 12px;border-radius:6px;text-decoration:none;font-size:15px}
+nav a:hover,nav a[aria-current]{color:white;background:#303b48}nav a[aria-current]{box-shadow:inset 3px 0 var(--gold);color:var(--gold)}
+main{padding:0 clamp(18px,5vw,72px) 30vh;min-width:0}
+article{padding:34px 0;border-bottom:1px solid var(--edge)}
+h1,h2,h3{line-height:1.24;color:#fff;letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(30px,4vw,42px);margin:0 0 18px}
+h2{font-size:24px;margin:35px 0 12px}
+a{color:var(--gold);text-underline-offset:4px}strong{color:#f4f6f9}li{margin:.48em 0}
+aside p{font-size:13px;color:var(--dim);padding:0 10px}
+table{display:block;overflow:auto;border-collapse:collapse;margin:24px 0;font-size:15px}
+td,th{border:1px solid var(--edge);padding:10px 13px;text-align:left;vertical-align:top}
+th{background:#2c3642;color:white;font-weight:600}tr:nth-child(even){background:#1e252e}
+code,kbd{background:#27313c;border-radius:4px;padding:2px 5px;color:#ffda8a;font: .91em/1.5 Consolas,monospace;overflow-wrap:anywhere}
+pre{padding:16px;background:#101419;border:1px solid var(--edge);border-radius:8px;overflow:auto}
+pre code{background:transparent;padding:0}
+@media(max-width:800px){.layout{display:block}aside{position:static;height:auto;padding:16px}header{padding-bottom:14px}nav{display:flex;flex-wrap:wrap;padding:10px 0 0}nav a{padding:5px 8px;font-size:14px}aside p{display:none}main{padding-bottom:48px}}
+@media print{aside{display:none}.layout{display:block}main{padding:0}body,th,td,strong,h1,h2,code,a{background:white;color:black}article{break-before:page}article:first-child{break-before:auto}tr,pre{break-inside:avoid}pre{white-space:pre-wrap}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside>
+<header><img src="data:image/png;base64,{{ICON}}" alt="" width="44" height="44"><div>DirtTown Toolkit<small>GUIDE &nbsp; / &nbsp; {{VERSION}}</small></div></header>
+<nav aria-label="Chapters">{{NAV}}</nav>
+<p>Use <kbd>Ctrl</kbd> + <kbd>F</kbd> to search all chapters.</p>
+</aside>
+<main>{{CONTENT}}</main>
+</div>
+<script>
+const links=Array.from(document.querySelectorAll('nav a'));
+function active(){
+ let current=links[0];
+ for(const a of links) if(document.getElementById(a.hash.slice(1)).getBoundingClientRect().top<100)current=a;
+ for(const a of links){if(a===current)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');}
+}
+addEventListener('scroll',active,{passive:true});addEventListener('hashchange',active);active();
+</script>
+</body>
+</html>

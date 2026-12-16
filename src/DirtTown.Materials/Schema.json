@@ -1,0 +1,347 @@
+[
+  {
+    "Key": "name",
+    "Group": "Identity & economy",
+    "Kind": "string"
+  },
+  {
+    "Key": "label",
+    "Group": "Identity & economy",
+    "Kind": "string"
+  },
+  {
+    "Key": "default",
+    "Group": "Identity & economy",
+    "Kind": "bool"
+  },
+  {
+    "Key": "price",
+    "Group": "Identity & economy",
+    "Kind": "number"
+  },
+  {
+    "Key": "repose_deg",
+    "Group": "Terrain flow",
+    "Kind": "number"
+  },
+  {
+    "Key": "slide_deg",
+    "Group": "Terrain flow",
+    "Kind": "number"
+  },
+  {
+    "Key": "cohesion",
+    "Group": "Terrain flow",
+    "Kind": "number"
+  },
+  {
+    "Key": "cohesion_loose",
+    "Group": "Terrain flow",
+    "Kind": "number"
+  },
+  {
+    "Key": "rate",
+    "Group": "Terrain flow",
+    "Kind": "number"
+  },
+  {
+    "Key": "swell",
+    "Group": "Terrain flow",
+    "Kind": "number"
+  },
+  {
+    "Key": "hard",
+    "Group": "Terrain flow",
+    "Kind": "bool"
+  },
+  {
+    "Key": "overlay",
+    "Group": "Terrain flow",
+    "Kind": "bool"
+  },
+  {
+    "Key": "span",
+    "Group": "Terrain flow",
+    "Kind": "number"
+  },
+  {
+    "Key": "bulk_density",
+    "Group": "Bearing & excavation",
+    "Kind": "number"
+  },
+  {
+    "Key": "bearing",
+    "Group": "Bearing & excavation",
+    "Kind": "number"
+  },
+  {
+    "Key": "bearing_full_m",
+    "Group": "Bearing & excavation",
+    "Kind": "number"
+  },
+  {
+    "Key": "bearing_gain",
+    "Group": "Bearing & excavation",
+    "Kind": "number"
+  },
+  {
+    "Key": "bearing_power",
+    "Group": "Bearing & excavation",
+    "Kind": "number"
+  },
+  {
+    "Key": "bearing_top",
+    "Group": "Bearing & excavation",
+    "Kind": "number"
+  },
+  {
+    "Key": "bearing_top_packed",
+    "Group": "Bearing & excavation",
+    "Kind": "number"
+  },
+  {
+    "Key": "loose_bearing",
+    "Group": "Bearing & excavation",
+    "Kind": "number"
+  },
+  {
+    "Key": "cut",
+    "Group": "Bearing & excavation",
+    "Kind": "number"
+  },
+  {
+    "Key": "cut_power",
+    "Group": "Bearing & excavation",
+    "Kind": "number"
+  },
+  {
+    "Key": "loose_cut",
+    "Group": "Bearing & excavation",
+    "Kind": "number"
+  },
+  {
+    "Key": "tensile",
+    "Group": "Bearing & excavation",
+    "Kind": "number"
+  },
+  {
+    "Key": "wet_bearing",
+    "Group": "Water & compaction",
+    "Kind": "number"
+  },
+  {
+    "Key": "damp",
+    "Group": "Water & compaction",
+    "Kind": "number"
+  },
+  {
+    "Key": "undrained",
+    "Group": "Water & compaction",
+    "Kind": "bool"
+  },
+  {
+    "Key": "infiltration",
+    "Group": "Water & compaction",
+    "Kind": "number"
+  },
+  {
+    "Key": "compact_pressure",
+    "Group": "Water & compaction",
+    "Kind": "number"
+  },
+  {
+    "Key": "pack_depth",
+    "Group": "Water & compaction",
+    "Kind": "number"
+  },
+  {
+    "Key": "pack_max",
+    "Group": "Water & compaction",
+    "Kind": "number"
+  },
+  {
+    "Key": "pack_max_vibrated",
+    "Group": "Water & compaction",
+    "Kind": "number"
+  },
+  {
+    "Key": "packed_from",
+    "Group": "Water & compaction",
+    "Kind": "number"
+  },
+  {
+    "Key": "shear_depth",
+    "Group": "Traction & vegetation",
+    "Kind": "number"
+  },
+  {
+    "Key": "shear_friction",
+    "Group": "Traction & vegetation",
+    "Kind": "number"
+  },
+  {
+    "Key": "shear_friction_keyed",
+    "Group": "Traction & vegetation",
+    "Kind": "number"
+  },
+  {
+    "Key": "shear_friction_wet",
+    "Group": "Traction & vegetation",
+    "Kind": "number"
+  },
+  {
+    "Key": "shear_packed",
+    "Group": "Traction & vegetation",
+    "Kind": "number"
+  },
+  {
+    "Key": "fertile",
+    "Group": "Traction & vegetation",
+    "Kind": "bool"
+  },
+  {
+    "Key": "regrow",
+    "Group": "Traction & vegetation",
+    "Kind": "number"
+  },
+  {
+    "Key": "fines",
+    "Group": "Traction & vegetation",
+    "Kind": "string"
+  },
+  {
+    "Key": "grain_clump",
+    "Group": "Grain simulation",
+    "Kind": "bool"
+  },
+  {
+    "Key": "grain_cohesion",
+    "Group": "Grain simulation",
+    "Kind": "number"
+  },
+  {
+    "Key": "grain_fit_over",
+    "Group": "Grain simulation",
+    "Kind": "number"
+  },
+  {
+    "Key": "grain_friction",
+    "Group": "Grain simulation",
+    "Kind": "number"
+  },
+  {
+    "Key": "grain_friction_dynamic",
+    "Group": "Grain simulation",
+    "Kind": "number"
+  },
+  {
+    "Key": "grain_restitution",
+    "Group": "Grain simulation",
+    "Kind": "number"
+  },
+  {
+    "Key": "grain_rolling",
+    "Group": "Grain simulation",
+    "Kind": "number"
+  },
+  {
+    "Key": "color",
+    "Group": "Appearance",
+    "Kind": "rgb"
+  },
+  {
+    "Key": "shade",
+    "Group": "Appearance",
+    "Kind": "rgb"
+  },
+  {
+    "Key": "light",
+    "Group": "Appearance",
+    "Kind": "rgb"
+  },
+  {
+    "Key": "clod_color",
+    "Group": "Appearance",
+    "Kind": "rgb"
+  },
+  {
+    "Key": "vary_color",
+    "Group": "Appearance",
+    "Kind": "rgb"
+  },
+  {
+    "Key": "clod",
+    "Group": "Appearance",
+    "Kind": "number"
+  },
+  {
+    "Key": "clod_density",
+    "Group": "Appearance",
+    "Kind": "number"
+  },
+  {
+    "Key": "clod_level",
+    "Group": "Appearance",
+    "Kind": "number"
+  },
+  {
+    "Key": "crest_size",
+    "Group": "Appearance",
+    "Kind": "number"
+  },
+  {
+    "Key": "crest_step",
+    "Group": "Appearance",
+    "Kind": "number"
+  },
+  {
+    "Key": "facet",
+    "Group": "Appearance",
+    "Kind": "number"
+  },
+  {
+    "Key": "round",
+    "Group": "Appearance",
+    "Kind": "number"
+  },
+  {
+    "Key": "shape",
+    "Group": "Appearance",
+    "Kind": "number"
+  },
+  {
+    "Key": "shine",
+    "Group": "Appearance",
+    "Kind": "number"
+  },
+  {
+    "Key": "sink",
+    "Group": "Appearance",
+    "Kind": "number"
+  },
+  {
+    "Key": "spread",
+    "Group": "Appearance",
+    "Kind": "number"
+  },
+  {
+    "Key": "stone",
+    "Group": "Appearance",
+    "Kind": "number"
+  },
+  {
+    "Key": "vary",
+    "Group": "Appearance",
+    "Kind": "number"
+  },
+  {
+    "Key": "vary_scale",
+    "Group": "Appearance",
+    "Kind": "number"
+  },
+  {
+    "Key": "wear_show",
+    "Group": "Appearance",
+    "Kind": "number"
+  }
+]
