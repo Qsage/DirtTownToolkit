@@ -68,3 +68,7 @@ Skyturns has given DirtTown Toolkit permission to include the brushes and masks 
 For a bug report, include your Toolkit version, game build, steps to reproduce and the relevant lines from **Activity**. Remove private paths and proprietary files. See [Troubleshooting](docs/wiki/Troubleshooting.md) for common fixes.
 
 Toolkit code is available under the [MIT License](LICENSE). See [third-party notices](docs/ThirdPartyNotices.md). This community project is independent of the developers of Dirt Town.
+
+## Windows SmartScreen notice
+
+DirtTown Toolkit is currently distributed without a digital signature. Windows may display an unknown publisher warning when launching the application. The source code, SHA-256 checksums, and VirusTotal scan results are publicly available for verification.
